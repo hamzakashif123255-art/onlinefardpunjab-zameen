@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آن لائن تصدیق برائے رجسٹری - LRMIS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f4f9f4;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 120px;
+            position: relative;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Top Header */
+header{
+    background:#112b12;
+    height:70px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+}
+
+/* Logo + Text */
+.logo-wrapper{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    /* Urdu (RTL) mein logo right aur text uske left rahega */
+    flex-direction:row;
+}
+
+.lrmis-logo{
+    width:55px;
+    height:55px;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+.header-title{
+    font-family:'Noto Nastaliq Urdu', serif;
+    font-size:1.1rem;
+    color:#fff;
+    white-space:nowrap;
+}
+
+        .page-title {
+            text-align: center;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            color: #438247;
+            margin: 15px 0 25px 0;
+            font-size: 1.3rem;
+            font-weight: normal;
+        }
+
+        /* Data Blocks */
+        .info-card {
+            background: #ffffff;
+            border: 1.5px solid #b2dbbe;
+            border-radius: 3px;
+            margin-bottom: 15px;
+            padding: 20px 15px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .row:last-child {
+            margin-bottom: 0;
+        }
+
+        .col {
+            flex: 1;
+            text-align: center;
+        }
+
+        .label {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            color: #929292;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .value {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #0f3011;
+        }
+
+        .value.number {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Bottom Landscaping & Sign Graphics */
+        .footer-landscape {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to bottom, #9ccc65 0%, #7cb342 100%);
+            z-index: 1;
+            border-top: 4px solid #689f38;
+        }
+
+        .trees-left {
+            position: absolute;
+            bottom: 55px;
+            left: 15px;
+            display: flex;
+            align-items: flex-end;
+            z-index: 1;
+        }
+
+        .tree {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 22px solid #33691e;
+            margin-right: -4px;
+        }
+
+        .tree.small {
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 16px solid #1b5e20;
+        }
+
+        /* Bottom Right Wooden Sign UI */
+        .wooden-sign-container {
+            position: absolute;
+            bottom: 30px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .sign-board {
+            background-color: #3e2723;
+            border: 3px solid #271714;
+            border-radius: 4px;
+            padding: 8px 16px;
+            color: #d7ccc8;
+            font-family: sans-serif;
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: 1.5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            text-shadow: 1px 1px 2px #000;
+            position: relative;
+        }
+
+        .sign-board::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px dashed rgba(255,255,255,0.15);
+            border-radius: 2px;
+            pointer-events: none;
+        }
+
+        .sign-posts {
+            display: flex;
+            justify-content: space-between;
+            width: 40px;
+            height: 35px;
+            margin-top: -2px;
+        }
+
+        .post {
+            width: 6px;
+            background-color: #271714;
+            height: 100%;
+        }
+
+        .copyright-text {
+            position: absolute;
+            bottom: 8px;
+            left: 15px;
+            color: #f5f5f5;
+            font-size: 0.75rem;
+            font-weight: bold;
+            z-index: 3;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+/* ---------- Responsive Footer ---------- */
+
+body{
+    padding-bottom:125px;
+}
+
+.footer{
+    position:fixed;
+    left:0;
+    bottom:0;
+    width:100%;
+    z-index:9999;
+    line-height:0;
+}
+
+.footer img{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+.copyright-text{
+    position:absolute;
+    left:8px;
+    bottom:12px;
+    color:#E5B421;
+    font-size:clamp(11px,0.9vw,18px);
+    font-weight:bold;
+    text-shadow:1px 1px 3px rgba(0,0,0,.5);
+    direction:ltr;
+    z-index:10;
+}
+
+@media (max-width:768px){
+
+    body{
+        padding-bottom:70px;
+    }
+
+    .copyright-text{
+        bottom:6px;
+        left:5px;
+        font-size:10px;
+    }
+
+}
+    </style>
+</head>
+<body>
+
+    <header>
+    <div class="logo-wrapper">
+        <img src="bor-logo.png" alt="Logo" class="lrmis-logo">
+        <span class="header-title">لینڈ ریکارڈ مینجمنٹ انفارمیشن سسٹم</span>
+    </div>
+</header>
+
+    <div class="container">
+        <h2 class="page-title">آن لائن تصدیق برائے رجسٹری</h2>
+
+        <!-- Card 1: Location Settings -->
+        <div class="info-card">
+            <div class="row">
+                <div class="col">
+                    <span class="label">ضلع</span>
+                    <span class="value">مظفر گڑھ</span>
+                </div>
+                <div class="col">
+                    <span class="label">تحصیل</span>
+                    <span class="value">مظفر گڑھ</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <span class="label">موضع</span>
+                    <span class="value">ٹبی بوران شرقی</span>
+                </div>
+                <div class="col">
+                    <span class="label">قسم رجسٹری</span>
+                    <span class="value">کرایہ نامہ</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <span class="label">رجسٹری نمبر</span>
+<span class="value number" style="color:#0F3011;">042-2026-0000931</span>          
+      </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Status & Area Quantities -->
+        <div class="info-card">
+            <div class="row">
+                <div class="col">
+                    <span class="label">کیفیت</span>
+                    <span class="value" style="color: #2b6b2e;">منظور شدہ</span>
+                </div>
+                <div class="col">
+                    <span class="label">بہی نمبر</span>
+                    <span class="value number">1</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <span class="label">تاریخ فیصلہ</span>
+                    <span class="value number">30/06/2026</span>
+                </div>
+                <div class="col">
+                    <span class="label">تاریخ اندراج</span>
+                    <span class="value number">19/05/2026</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <span class="label">کل رقبہ منتقلہ</span>
+                    <span class="value">4-7-0 (چار کنال سات مرلے)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Registry Authorities & Value Profiles -->
+        <div class="info-card">
+            <div class="row">
+                <div class="col">
+                    <span class="label">منظور کنندہ</span>
+                    <span class="value">طلعت حسین ولد خالد محمود</span>
+                </div>
+                <div class="col">
+                    <span class="label">نام اجراء کنندہ</span>
+                    <span class="value">محمد شاہ زیب حسن ولد مظہر حسین</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <span class="label">قیمت بمطابق ویلیو ایشن ٹیبل</span>
+                    <span class="value">-</span>
+                </div>
+                <div class="col">
+                    <span class="label">کل مالیت</span>
+                    <span class="value number">1,200</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+
+    <img src="Background.png" alt="Footer">
+
+   <!--
+<div class="copyright-text">
+    Copyrights © LRMIS 2026
+</div>
+-->
+
+</footer>
+
+</body>
+</html>
